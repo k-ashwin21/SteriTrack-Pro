@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10283f">
+  <title>SteriTrack Pro | Sterile Processing & Traceability</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/style.css" rel="stylesheet">
+</head>
+<body>
+  <section id="authView" class="auth-screen">
+    <div class="auth-brand"><div class="brand-mark">S<span>+</span></div><div><div class="brand-name">SteriTrack <b>Pro</b></div><div class="brand-sub">STERILE PROCESSING &amp; TRACEABILITY</div></div></div>
+    <div class="auth-layout">
+      <div class="auth-story">
+        <div class="eyebrow light-eyebrow">DIGITAL INSTRUMENT PASSPORT</div>
+        <h1>Confidence in every<br><span>processing stage.</span></h1>
+        <p>A connected workspace for instrument identity, processing evidence and controlled release review.</p>
+        <div class="auth-points"><div><i>✓</i> End-to-end instrument traceability</div><div><i>✓</i> Four-stage workflow visibility</div><div><i>✓</i> Checker-controlled release decisions</div></div>
+        <div class="auth-footnote">Designed to support documented hospital procedures and accountable review.</div>
+      </div>
+      <div class="auth-card">
+        <div class="auth-card-heading"><span class="eyebrow">SECURE WORKSPACE</span><h2>Welcome back</h2><p>Sign in to continue to your workspace.</p></div>
+        <div class="role-switch"><button id="employeeTab" class="role-tab active" onclick="showLogin('EMPLOYEE')">Employee</button><button id="checkerTab" class="role-tab" onclick="showLogin('CHECKER')">Checker</button></div>
+        <div id="loginBox">
+          <label class="form-label" for="username">Username</label><input id="username" class="form-control form-control-lg" autocomplete="username" placeholder="Enter your username">
+          <label class="form-label mt-3" for="password">Password</label><input id="password" type="password" class="form-control form-control-lg" autocomplete="current-password" placeholder="Enter your password">
+          <button class="btn btn-primary btn-lg w-100 mt-4" onclick="login()">Sign in <span aria-hidden="true">→</span></button>
+          <p id="authError" class="form-error mt-3"></p>
+          <div class="auth-divider"><span>NEW TO STERITRACK?</span></div>
+          <button class="btn btn-outline-secondary w-100" onclick="showRegister()">Create employee account</button>
+        </div>
+        <div id="registerBox" class="d-none">
+          <label class="form-label" for="regName">Full name</label><input id="regName" class="form-control" placeholder="Full name">
+          <label class="form-label mt-3" for="regUser">Username</label><input id="regUser" class="form-control" placeholder="Choose a username">
+          <label class="form-label mt-3" for="regPass">Password</label><input id="regPass" type="password" class="form-control" placeholder="Minimum 8 characters">
+          <button class="btn btn-primary w-100 mt-4" onclick="register()">Create account</button>
+          <button class="btn btn-link w-100 mt-2" onclick="showLogin('EMPLOYEE')">Back to sign in</button>
+          <p id="regError" class="form-error mt-2"></p>
+        </div>
+        <div class="demo-note"><span class="note-icon">i</span><span>Use your assigned account credentials to sign in.</span></div>
+      </div>
+    </div>
+    <div class="auth-copyright">© SteriTrack Pro · Operational traceability workspace</div>
+  </section>
+
+  <section id="appView" class="app-shell d-none">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><div class="brand-mark">S<span>+</span></div><div><div class="brand-name">SteriTrack <b>Pro</b></div><div class="brand-sub">STERILE PROCESSING</div></div></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" onclick="navigateTo('overview',this)"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-link employee-nav" onclick="navigateTo('registerPanel',this)"><span class="nav-icon">＋</span> Register passport</button>
+        <button class="nav-link employee-nav" onclick="navigateTo('scanPanel',this)"><span class="nav-icon">▣</span> QR scanner</button>
+        <button class="nav-link employee-nav" onclick="navigateTo('inventoryPanel',this)"><span class="nav-icon">▤</span> Instrument records</button>
+        <button class="nav-link checker-nav d-none" onclick="navigateTo('queuePanel',this)"><span class="nav-icon">☷</span> Release queue</button>
+        <div class="nav-separator"></div><div class="workspace-label">SYSTEM</div>
+        <button class="nav-link" onclick="toggleTheme()"><span class="nav-icon">◐</span> Appearance <span class="nav-hint">Light / dark</span></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="support-card"><div class="support-dot"></div><div><b>System workspace</b><span>Local application instance</span></div></div><div class="sidebar-version">STERITRACK PRO <span>·</span> TRACEABILITY</div></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-menu" onclick="toggleSidebar()" aria-label="Toggle navigation">☰</button><div class="breadcrumb">Workspace <span>/</span> <b id="pageCrumb">Overview</b></div><div class="top-actions"><div class="system-status"><span></span> Workspace active</div><button class="theme-button" onclick="toggleTheme()" title="Toggle theme">◐</button><div class="user-chip"><div class="avatar" id="userAvatar">ST</div><div class="user-meta"><b id="topUser">User</b><span id="topRole">EMPLOYEE</span></div></div><button class="logout-button" onclick="logout()">Sign out</button></div></header>
+      <div class="page-content">
+        <section id="overview" class="page-heading"><div><div class="eyebrow">OPERATIONAL OVERVIEW</div><h1 id="welcome">Dashboard</h1><p>Monitor instrument identity, processing progress and release readiness.</p></div><div class="heading-date"><span class="date-icon">◷</span><div><b id="todayLabel">Today</b><small>Live workspace view</small></div></div></section>
+        <div id="employeeView" class="d-none"></div><div id="checkerView" class="d-none"></div>
+        <footer class="app-footer"><span>SteriTrack Pro <b>·</b> Sterile Processing &amp; Traceability</span><span>Release decisions remain subject to approved hospital procedures.</span></footer>
+      </div>
+    </main>
+  </section>
+  <div id="toast" class="toastbox" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/html5-qrcode"></script><script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="/app.js"></script>
+</body></html>
+

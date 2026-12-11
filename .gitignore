@@ -1,0 +1,26 @@
+﻿# Maven build files
+target/
+
+# Local database files
+data/
+*.mv.db
+*.trace.db
+*.lock.db
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE files
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local backups and diagnostic logs
+ApiController-before-security-fix.java
+SecurityConfig-before-security-fix.java
+startup-log.txt
